@@ -1,0 +1,51 @@
+# ===== F1 Tyre Strategy Interactive Simulator =====
+
+def stint_time(laps, degradation, base_lap):
+    total = 0
+    for lap in range(laps):
+        total += base_lap + degradation * lap
+    return total
+
+
+print("=== F1 Tyre Strategy Simulator ===")
+
+# General race parameters
+race_laps = int(input("Enter total race laps: "))
+pit_loss = float(input("Enter pit stop time loss (seconds): "))
+base_lap_time = float(input("Enter base lap time on fresh tyre (seconds): "))
+
+print("\n--- Strategy A ---")
+stints_A = int(input("How many stints in Strategy A? "))
+total_time_A = 0
+
+for i in range(stints_A):
+    print(f"\nStint {i+1} (Strategy A)")
+    laps = int(input("Number of laps in this stint: "))
+    degradation = float(input("Degradation rate (sec per lap): "))
+    total_time_A += stint_time(laps, degradation, base_lap_time)
+    if i < stints_A - 1:
+        total_time_A += pit_loss
+
+print("\n--- Strategy B ---")
+stints_B = int(input("How many stints in Strategy B? "))
+total_time_B = 0
+
+for i in range(stints_B):
+    print(f"\nStint {i+1} (Strategy B)")
+    laps = int(input("Number of laps in this stint: "))
+    degradation = float(input("Degradation rate (sec per lap): "))
+    total_time_B += stint_time(laps, degradation, base_lap_time)
+    if i < stints_B - 1:
+        total_time_B += pit_loss
+
+# Results
+print("\n===== RESULTS =====")
+print("Total time Strategy A:", round(total_time_A, 2), "seconds")
+print("Total time Strategy B:", round(total_time_B, 2), "seconds")
+
+if total_time_A < total_time_B:
+    print("Best Strategy: A")
+elif total_time_B < total_time_A:
+    print("Best Strategy: B")
+else:
+    print("Both strategies are equal")
